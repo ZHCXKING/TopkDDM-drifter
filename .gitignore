@@ -1,2 +1,4 @@
-/dataset/Dataset/
-/dataset/Original Dataset/
+/dataset/ml-latest-small
+/dataset/Twitch
+.idea
+.venv
