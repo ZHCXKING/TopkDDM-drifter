@@ -1,0 +1,461 @@
+{
+    "Twitch|BPR|Topk-DDM|K=25": {
+        "warning_threshold": 1.5,
+        "drift_threshold": 2.5
+    },
+    "Twitch|BPR|BDDM|K=25": {
+        "window_size": 300,
+        "delta": 0.25
+    },
+    "Twitch|BPR|MWDDM-H|K=25": {
+        "short_window_size": 300,
+        "long_window_size": 600,
+        "delta": 0.01
+    },
+    "Twitch|BPR|MWDDM-M|K=25": {
+        "short_window_size": 300,
+        "long_window_size": 400,
+        "delta": 0.01
+    },
+    "Twitch|BPR|VFDDM-H|K=25": {
+        "window_size": 100,
+        "delta": 1e-09
+    },
+    "Twitch|BPR|VFDDM-M|K=25": {
+        "window_size": 300,
+        "delta": 1e-08
+    },
+    "Twitch|BPR|VFDDM-K|K=25": {
+        "window_size": 300,
+        "delta": 1e-06
+    },
+    "Twitch|BPR|DDM|K=25": {
+        "warning_threshold": 2.0,
+        "drift_threshold": 2.5
+    },
+    "Twitch|BPR|EDDM|K=25": {
+        "alpha": 0.95,
+        "beta": 0.89
+    },
+    "Twitch|BPR|HDDM_A|K=25": {
+        "warning_confidence": 0.0025,
+        "drift_confidence": 0.0005
+    },
+    "Twitch|BPR|HDDM_W|K=25": {
+        "warning_confidence": 0.0025,
+        "drift_confidence": 0.001
+    },
+    "Twitch|BPR|FHDDM|K=25": {
+        "sliding_window_size": 200,
+        "confidence_level": 1e-06,
+        "short_window_size": 50
+    },
+    "Twitch|NCF|Topk-DDM|K=25": {
+        "warning_threshold": 2.0,
+        "drift_threshold": 2.5
+    },
+    "Twitch|NCF|BDDM|K=25": {
+        "window_size": 100,
+        "delta": 0.2
+    },
+    "Twitch|NCF|MWDDM-H|K=25": {
+        "short_window_size": 200,
+        "long_window_size": 500,
+        "delta": 0.01
+    },
+    "Twitch|NCF|MWDDM-M|K=25": {
+        "short_window_size": 300,
+        "long_window_size": 600,
+        "delta": 0.001
+    },
+    "Twitch|NCF|VFDDM-H|K=25": {
+        "window_size": 300,
+        "delta": 1e-09
+    },
+    "Twitch|NCF|VFDDM-M|K=25": {
+        "window_size": 200,
+        "delta": 1e-06
+    },
+    "Twitch|NCF|VFDDM-K|K=25": {
+        "window_size": 300,
+        "delta": 1e-08
+    },
+    "Twitch|NCF|DDM|K=25": {
+        "warning_threshold": 2.0,
+        "drift_threshold": 3.0
+    },
+    "Twitch|NCF|EDDM|K=25": {
+        "alpha": 0.9,
+        "beta": 0.89
+    },
+    "Twitch|NCF|HDDM_A|K=25": {
+        "warning_confidence": 0.01,
+        "drift_confidence": 0.0025
+    },
+    "Twitch|NCF|HDDM_W|K=25": {
+        "warning_confidence": 0.005,
+        "drift_confidence": 0.0025
+    },
+    "Twitch|NCF|FHDDM|K=25": {
+        "sliding_window_size": 200,
+        "confidence_level": 1e-05,
+        "short_window_size": 20
+    },
+    "Twitch|BiVAE|Topk-DDM|K=25": {
+        "warning_threshold": 1.5,
+        "drift_threshold": 3.0
+    },
+    "Twitch|BiVAE|BDDM|K=25": {
+        "window_size": 100,
+        "delta": 0.2
+    },
+    "Twitch|BiVAE|MWDDM-H|K=25": {
+        "short_window_size": 200,
+        "long_window_size": 500,
+        "delta": 0.01
+    },
+    "Twitch|BiVAE|MWDDM-M|K=25": {
+        "short_window_size": 100,
+        "long_window_size": 400,
+        "delta": 0.1
+    },
+    "Twitch|BiVAE|VFDDM-H|K=25": {
+        "window_size": 200,
+        "delta": 1e-06
+    },
+    "Twitch|BiVAE|VFDDM-M|K=25": {
+        "window_size": 200,
+        "delta": 1e-07
+    },
+    "Twitch|BiVAE|VFDDM-K|K=25": {
+        "window_size": 300,
+        "delta": 1e-06
+    },
+    "Twitch|BiVAE|DDM|K=25": {
+        "warning_threshold": 1.5,
+        "drift_threshold": 3.0
+    },
+    "Twitch|BiVAE|EDDM|K=25": {
+        "alpha": 0.99,
+        "beta": 0.8
+    },
+    "Twitch|BiVAE|HDDM_A|K=25": {
+        "warning_confidence": 0.01,
+        "drift_confidence": 0.0005
+    },
+    "Twitch|BiVAE|HDDM_W|K=25": {
+        "warning_confidence": 0.01,
+        "drift_confidence": 0.0005
+    },
+    "Twitch|BiVAE|FHDDM|K=25": {
+        "sliding_window_size": 50,
+        "confidence_level": 0.0001,
+        "short_window_size": 50
+    },
+    "Twitch|BPR|Topk-DDM|K=50": {
+        "warning_threshold": 2.5,
+        "drift_threshold": 2.5
+    },
+    "Twitch|BPR|BDDM|K=50": {
+        "window_size": 300,
+        "delta": 0.01
+    },
+    "Twitch|BPR|MWDDM-H|K=50": {
+        "short_window_size": 100,
+        "long_window_size": 600,
+        "delta": 0.01
+    },
+    "Twitch|BPR|MWDDM-M|K=50": {
+        "short_window_size": 300,
+        "long_window_size": 500,
+        "delta": 0.001
+    },
+    "Twitch|BPR|VFDDM-H|K=50": {
+        "window_size": 200,
+        "delta": 1e-08
+    },
+    "Twitch|BPR|VFDDM-M|K=50": {
+        "window_size": 200,
+        "delta": 1e-09
+    },
+    "Twitch|BPR|VFDDM-K|K=50": {
+        "window_size": 300,
+        "delta": 1e-08
+    },
+    "Twitch|BPR|DDM|K=50": {
+        "warning_threshold": 1.5,
+        "drift_threshold": 3.0
+    },
+    "Twitch|BPR|EDDM|K=50": {
+        "alpha": 0.9,
+        "beta": 0.89
+    },
+    "Twitch|BPR|HDDM_A|K=50": {
+        "warning_confidence": 0.0025,
+        "drift_confidence": 0.001
+    },
+    "Twitch|BPR|HDDM_W|K=50": {
+        "warning_confidence": 0.005,
+        "drift_confidence": 0.0025
+    },
+    "Twitch|BPR|FHDDM|K=50": {
+        "sliding_window_size": 50,
+        "confidence_level": 1e-06,
+        "short_window_size": 50
+    },
+    "Twitch|NCF|Topk-DDM|K=50": {
+        "warning_threshold": 1.5,
+        "drift_threshold": 2.5
+    },
+    "Twitch|NCF|BDDM|K=50": {
+        "window_size": 100,
+        "delta": 0.05
+    },
+    "Twitch|NCF|MWDDM-H|K=50": {
+        "short_window_size": 200,
+        "long_window_size": 400,
+        "delta": 0.25
+    },
+    "Twitch|NCF|MWDDM-M|K=50": {
+        "short_window_size": 200,
+        "long_window_size": 400,
+        "delta": 0.01
+    },
+    "Twitch|NCF|VFDDM-H|K=50": {
+        "window_size": 200,
+        "delta": 1e-09
+    },
+    "Twitch|NCF|VFDDM-M|K=50": {
+        "window_size": 300,
+        "delta": 1e-09
+    },
+    "Twitch|NCF|VFDDM-K|K=50": {
+        "window_size": 200,
+        "delta": 1e-08
+    },
+    "Twitch|NCF|DDM|K=50": {
+        "warning_threshold": 2.5,
+        "drift_threshold": 2.5
+    },
+    "Twitch|NCF|EDDM|K=50": {
+        "alpha": 0.9,
+        "beta": 0.89
+    },
+    "Twitch|NCF|HDDM_A|K=50": {
+        "warning_confidence": 0.005,
+        "drift_confidence": 0.0005
+    },
+    "Twitch|NCF|HDDM_W|K=50": {
+        "warning_confidence": 0.0025,
+        "drift_confidence": 0.0005
+    },
+    "Twitch|NCF|FHDDM|K=50": {
+        "sliding_window_size": 300,
+        "confidence_level": 1e-05,
+        "short_window_size": null
+    },
+    "Twitch|BiVAE|Topk-DDM|K=50": {
+        "warning_threshold": 2.5,
+        "drift_threshold": 2.5
+    },
+    "Twitch|BiVAE|BDDM|K=50": {
+        "window_size": 300,
+        "delta": 0.2
+    },
+    "Twitch|BiVAE|MWDDM-H|K=50": {
+        "short_window_size": 100,
+        "long_window_size": 500,
+        "delta": 0.001
+    },
+    "Twitch|BiVAE|MWDDM-M|K=50": {
+        "short_window_size": 300,
+        "long_window_size": 500,
+        "delta": 0.001
+    },
+    "Twitch|BiVAE|VFDDM-H|K=50": {
+        "window_size": 200,
+        "delta": 1e-09
+    },
+    "Twitch|BiVAE|VFDDM-M|K=50": {
+        "window_size": 100,
+        "delta": 1e-06
+    },
+    "Twitch|BiVAE|VFDDM-K|K=50": {
+        "window_size": 300,
+        "delta": 1e-09
+    },
+    "Twitch|BiVAE|DDM|K=50": {
+        "warning_threshold": 2.5,
+        "drift_threshold": 3.5
+    },
+    "Twitch|BiVAE|EDDM|K=50": {
+        "alpha": 0.99,
+        "beta": 0.8
+    },
+    "Twitch|BiVAE|HDDM_A|K=50": {
+        "warning_confidence": 0.0025,
+        "drift_confidence": 0.001
+    },
+    "Twitch|BiVAE|HDDM_W|K=50": {
+        "warning_confidence": 0.0025,
+        "drift_confidence": 0.0025
+    },
+    "Twitch|BiVAE|FHDDM|K=50": {
+        "sliding_window_size": 100,
+        "confidence_level": 1e-05,
+        "short_window_size": null
+    },
+    "Twitch|BPR|Topk-DDM|K=100": {
+        "warning_threshold": 2.0,
+        "drift_threshold": 2.5
+    },
+    "Twitch|BPR|BDDM|K=100": {
+        "window_size": 200,
+        "delta": 0.01
+    },
+    "Twitch|BPR|MWDDM-H|K=100": {
+        "short_window_size": 300,
+        "long_window_size": 500,
+        "delta": 0.01
+    },
+    "Twitch|BPR|MWDDM-M|K=100": {
+        "short_window_size": 300,
+        "long_window_size": 600,
+        "delta": 0.01
+    },
+    "Twitch|BPR|VFDDM-H|K=100": {
+        "window_size": 300,
+        "delta": 1e-07
+    },
+    "Twitch|BPR|VFDDM-M|K=100": {
+        "window_size": 100,
+        "delta": 1e-07
+    },
+    "Twitch|BPR|VFDDM-K|K=100": {
+        "window_size": 300,
+        "delta": 1e-07
+    },
+    "Twitch|BPR|DDM|K=100": {
+        "warning_threshold": 1.5,
+        "drift_threshold": 3.0
+    },
+    "Twitch|BPR|EDDM|K=100": {
+        "alpha": 0.95,
+        "beta": 0.89
+    },
+    "Twitch|BPR|HDDM_A|K=100": {
+        "warning_confidence": 0.01,
+        "drift_confidence": 0.0025
+    },
+    "Twitch|BPR|HDDM_W|K=100": {
+        "warning_confidence": 0.005,
+        "drift_confidence": 0.0025
+    },
+    "Twitch|BPR|FHDDM|K=100": {
+        "sliding_window_size": 300,
+        "confidence_level": 1e-06,
+        "short_window_size": null
+    },
+    "Twitch|NCF|Topk-DDM|K=100": {
+        "warning_threshold": 1.5,
+        "drift_threshold": 2.5
+    },
+    "Twitch|NCF|BDDM|K=100": {
+        "window_size": 200,
+        "delta": 0.2
+    },
+    "Twitch|NCF|MWDDM-H|K=100": {
+        "short_window_size": 200,
+        "long_window_size": 600,
+        "delta": 0.25
+    },
+    "Twitch|NCF|MWDDM-M|K=100": {
+        "short_window_size": 200,
+        "long_window_size": 600,
+        "delta": 0.01
+    },
+    "Twitch|NCF|VFDDM-H|K=100": {
+        "window_size": 200,
+        "delta": 1e-08
+    },
+    "Twitch|NCF|VFDDM-M|K=100": {
+        "window_size": 300,
+        "delta": 1e-09
+    },
+    "Twitch|NCF|VFDDM-K|K=100": {
+        "window_size": 300,
+        "delta": 1e-09
+    },
+    "Twitch|NCF|DDM|K=100": {
+        "warning_threshold": 2.0,
+        "drift_threshold": 2.5
+    },
+    "Twitch|NCF|EDDM|K=100": {
+        "alpha": 0.9,
+        "beta": 0.89
+    },
+    "Twitch|NCF|HDDM_A|K=100": {
+        "warning_confidence": 0.0025,
+        "drift_confidence": 0.001
+    },
+    "Twitch|NCF|HDDM_W|K=100": {
+        "warning_confidence": 0.005,
+        "drift_confidence": 0.0005
+    },
+    "Twitch|NCF|FHDDM|K=100": {
+        "sliding_window_size": 50,
+        "confidence_level": 0.0001,
+        "short_window_size": null
+    },
+    "Twitch|BiVAE|Topk-DDM|K=100": {
+        "warning_threshold": 1.5,
+        "drift_threshold": 3.0
+    },
+    "Twitch|BiVAE|BDDM|K=100": {
+        "window_size": 200,
+        "delta": 0.05
+    },
+    "Twitch|BiVAE|MWDDM-H|K=100": {
+        "short_window_size": 300,
+        "long_window_size": 500,
+        "delta": 0.25
+    },
+    "Twitch|BiVAE|MWDDM-M|K=100": {
+        "short_window_size": 100,
+        "long_window_size": 400,
+        "delta": 0.25
+    },
+    "Twitch|BiVAE|VFDDM-H|K=100": {
+        "window_size": 300,
+        "delta": 1e-07
+    },
+    "Twitch|BiVAE|VFDDM-M|K=100": {
+        "window_size": 100,
+        "delta": 1e-09
+    },
+    "Twitch|BiVAE|VFDDM-K|K=100": {
+        "window_size": 100,
+        "delta": 1e-06
+    },
+    "Twitch|BiVAE|DDM|K=100": {
+        "warning_threshold": 2.0,
+        "drift_threshold": 3.0
+    },
+    "Twitch|BiVAE|EDDM|K=100": {
+        "alpha": 0.95,
+        "beta": 0.89
+    },
+    "Twitch|BiVAE|HDDM_A|K=100": {
+        "warning_confidence": 0.005,
+        "drift_confidence": 0.0025
+    },
+    "Twitch|BiVAE|HDDM_W|K=100": {
+        "warning_confidence": 0.01,
+        "drift_confidence": 0.0025
+    },
+    "Twitch|BiVAE|FHDDM|K=100": {
+        "sliding_window_size": 100,
+        "confidence_level": 1e-06,
+        "short_window_size": 20
+    }
+}

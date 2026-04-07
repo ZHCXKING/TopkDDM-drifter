@@ -1,12 +1,19 @@
+# %%
 import pandas as pd
 import numpy as np
 import optuna
 from tqdm import tqdm
-from river.drift.binary import DDM, EDDM, HDDM_A, HDDM_W
+from river.drift.binary import DDM, EDDM, HDDM_A, HDDM_W, FHDDM
 from src.Topk_DDM import Topk_DDM
 from src.other_drifter import BDDM, MWDDM, VFDDM
+import matplotlib.pyplot as plt
+import matplotlib
+import warnings
 # %%
+warnings.filterwarnings("ignore")
 optuna.logging.set_verbosity(optuna.logging.WARNING)
+matplotlib.rcParams['font.family'] = 'Times New Roman'
+# %%
 def Generate_Drift_Data(
     train_size: int = 200,
     valid_size: int = 1000,
@@ -66,61 +73,24 @@ def Generate_Drift_Data(
 # %%
 def get_default_params(model_name: str) -> dict:
     default_params = {
-        "Topk-DDM": {
-            'warning_threshold': 2.0,
-            'drift_threshold': 3.0
-        },
-        "BDDM": {
-            'window_size': 200,
-            'delta': 0.25
-        },
-        "MWDDM-H": {
-            'short_window_size': 200,
-            'long_window_size': 500,
-            'delta': 0.01,
-            'mode': 'H'
-        },
-        "MWDDM-M": {
-            'short_window_size': 200,
-            'long_window_size': 500,
-            'delta': 0.01,
-            'mode': 'M'
-        },
-        "VFDDM-H": {
-            'window_size': 200,
-            'delta': 10e-7,
-            'test_type': 'H'
-        },
-        "VFDDM-M": {
-            'window_size': 200,
-            'delta': 10e-7,
-            'test_type': 'M'
-        },
-        "VFDDM-K": {
-            'window_size': 200,
-            'delta': 10e-7,
-            'test_type': 'K'
-        },
-        "DDM": {
-            'warning_threshold': 2.0,
-            'drift_threshold': 3.0
-        },
-        "EDDM": {
-            'alpha': 0.95,
-            'beta': 0.9
-        },
-        "HDDM_A": {
-            'warning_confidence': 0.005,
-            'drift_confidence': 0.001,
-        },
-        "HDDM_W": {
-            'warning_confidence': 0.005,
-            'drift_confidence': 0.001,
-        }
+        "Topk-DDM": {'warning_threshold': 2.0, 'drift_threshold': 3.0},
+        "BDDM": {'window_size': 200, 'delta': 0.25},
+        "MWDDM-H": {'short_window_size': 200, 'long_window_size': 500, 'delta': 0.01, 'mode': 'H'},
+        "MWDDM-M": {'short_window_size': 200, 'long_window_size': 500, 'delta': 0.01, 'mode': 'M'},
+        "VFDDM-H": {'window_size': 200, 'delta': 10e-7, 'test_type': 'H'},
+        "VFDDM-M": {'window_size': 200, 'delta': 10e-7, 'test_type': 'M'},
+        "VFDDM-K": {'window_size': 200, 'delta': 10e-7, 'test_type': 'K'},
+        "DDM": {'warning_threshold': 2.0, 'drift_threshold': 3.0},
+        "EDDM": {'alpha': 0.95, 'beta': 0.9},
+        "HDDM-A": {'warning_confidence': 0.005, 'drift_confidence': 0.001,},
+        "HDDM-W": {'warning_confidence': 0.005, 'drift_confidence': 0.001,},
+        "FHDDM": {'sliding_window_size': 100, 'confidence_level': 0.000001,'short_window_size': None}
     }
     return default_params.get(model_name, {})
+# %%
 def get_all_default_params(model_names: list) -> dict:
     return {name: get_default_params(name) for name in model_names}
+# %%
 def create_detector(model_name: str, params: dict, K: int):
     if model_name == "Topk-DDM":
         return Topk_DDM(k=K, **params)
@@ -134,20 +104,24 @@ def create_detector(model_name: str, params: dict, K: int):
         return DDM(**params)
     elif model_name == "EDDM":
         return EDDM(**params)
-    elif model_name == "HDDM_A":
+    elif model_name == "HDDM-A":
         return HDDM_A(**params)
-    elif model_name == "HDDM_W":
+    elif model_name == "HDDM-W":
         return HDDM_W(**params)
+    elif model_name == "FHDDM":  # 新增 FHDDM 实例化
+        return FHDDM(**params)
     else:
         raise ValueError(f"Unknown model: {model_name}")
+# %%
 def get_other_models() -> list:
     return [
         "BDDM",
         "MWDDM-H", "MWDDM-M",
         "VFDDM-H", "VFDDM-M", "VFDDM-K"
     ]
+# %%
 def get_river_models() -> list:
-    return ["DDM", "EDDM", "HDDM_A", "HDDM_W"]
+    return ["DDM", "EDDM", "HDDM-A", "HDDM-W", "FHDDM"]
 # %%
 def tune_hyperparameters(
     model_names: list,
@@ -172,8 +146,8 @@ def tune_hyperparameters(
         def objective(trial):
             if model_name == "Topk-DDM":
                 params = {
-                    'warning_threshold': trial.suggest_categorical('warning_threshold', [1.5, 2.0, 2.5]),
-                    'drift_threshold': trial.suggest_categorical('drift_threshold', [2.5, 3.0, 3.5]),
+                    'warning_threshold': trial.suggest_categorical('warning_threshold', [2.0]),
+                    'drift_threshold': trial.suggest_categorical('drift_threshold', [3.0]),
                 }
             elif model_name == "BDDM":
                 params = {
@@ -222,15 +196,21 @@ def tune_hyperparameters(
                     'alpha': trial.suggest_categorical('alpha', [0.9, 0.95, 0.99]),
                     'beta': trial.suggest_categorical('beta', [0.8, 0.85, 0.89]),
                 }
-            elif model_name == "HDDM_A":
+            elif model_name == "HDDM-A":
                 params = {
                     'warning_confidence': trial.suggest_categorical('warning_confidence', [0.0025, 0.005, 0.01]),
                     'drift_confidence': trial.suggest_categorical('drift_confidence', [0.0005, 0.001, 0.0025]),
                 }
-            elif model_name == "HDDM_W":
+            elif model_name == "HDDM-W":
                 params = {
                     'warning_confidence': trial.suggest_categorical('warning_confidence', [0.0025, 0.005, 0.01]),
                     'drift_confidence': trial.suggest_categorical('drift_confidence', [0.0005, 0.001, 0.0025]),
+                }
+            elif model_name == "FHDDM":  # 新增 FHDDM 超参数调优空间
+                params = {
+                    'sliding_window_size': trial.suggest_categorical('sliding_window_size', [50, 100, 200, 300]),
+                    'confidence_level': trial.suggest_categorical('confidence_level', [1e-3, 1e-4, 1e-5, 1e-6]),
+                    'short_window_size': trial.suggest_categorical('short_window_size', [None, 20, 50])
                 }
             else:
                 return 0.0
@@ -324,6 +304,8 @@ def run_experiments(
     other_models = get_other_models()
     river_models = get_river_models()
     stats = {name: {'TP': 0, 'FA': 0, 'MD': 0, 'delays': []} for name in model_names}
+    alarm_dict = {name: [] for name in model_names}
+    true_drift_pos = None
     for run in tqdm(range(n_runs), desc="Experiments Progress"):
         df, true_drift = Generate_Drift_Data(
             seed=run,
@@ -337,6 +319,8 @@ def run_experiments(
             n_features=n_features,
             temperature=temperature
         )
+        if true_drift_pos is None:
+            true_drift_pos = true_drift
         detectors = {name: create_detector(name, params[name], K) for name in model_names}
         if "Topk-DDM" in model_names:
             ref_df = df[df['timestep'] < train_size]
@@ -369,6 +353,7 @@ def run_experiments(
                     active_models.remove(name)
         for name in model_names:
             alarm_t = first_alarms[name]
+            alarm_dict[name].append(alarm_t)
             if alarm_t is None:
                 stats[name]['MD'] += 1
             elif alarm_t < true_drift:
@@ -399,22 +384,96 @@ def run_experiments(
     print("\n" + "=" * 80)
     print(results.to_string(index=False))
     print("=" * 80)
-    return results
+    return results, alarm_dict, true_drift_pos
 # %%
 def save_to_excel(results, file_path, sheet_name):
     with pd.ExcelWriter(file_path, engine='openpyxl', mode='a', if_sheet_exists='replace') as writer:
         results.to_excel(writer, index=False, sheet_name=sheet_name)
 # %%
+def plot_alarm_histogram(
+    alarm_dict: dict,
+    true_drift: int,
+    tolerance: int = 800,
+    save_path: str = "alarm_positions_histogram.pdf",
+    figsize: tuple = (20, 15),  # 略微调大画布以适应大字体
+):
+    model_names = list(alarm_dict.keys())
+    n_models = len(model_names)
+    n_cols = 3
+    n_rows = int(np.ceil(n_models / n_cols))
+
+    all_alarms = []
+    for name in model_names:
+        all_alarms.extend([a for a in alarm_dict[name] if a is not None])
+
+    if all_alarms:
+        global_xmin = min(min(all_alarms), true_drift) - 50
+        global_xmax = max(max(all_alarms), true_drift + tolerance) + 50
+    else:
+        global_xmin = true_drift - 200
+        global_xmax = true_drift + tolerance + 200
+
+    n_bins = 30
+    global_bins = np.linspace(global_xmin, global_xmax, n_bins + 1)
+    cmap = plt.cm.get_cmap('tab20', max(20, n_models))
+
+    fig, axes = plt.subplots(n_rows, n_cols, figsize=figsize, squeeze=False)
+
+    # 设定字体大小常量，方便统一调整
+    TITLE_SIZE = 16
+    LABEL_SIZE = 14
+    TICK_SIZE = 12
+
+    for idx, name in enumerate(model_names):
+        r, c = divmod(idx, n_cols)
+        ax = axes[r][c]
+
+        alarms = [a for a in alarm_dict[name] if a is not None]
+        if alarms:
+            ax.hist(alarms, bins=global_bins, color=cmap(idx % 20),
+                    alpha=0.75, edgecolor='black', linewidth=0.5)
+
+        # 绘制真实漂移线和容忍区间
+        ax.axvline(x=true_drift, color='red', linestyle='--', linewidth=2.5)
+        ax.axvspan(true_drift, true_drift + tolerance, color='red', alpha=0.08)
+
+        # --- 字体修改部分 ---
+        ax.set_title(f"{name}", fontsize=TITLE_SIZE, fontweight='bold', pad=10)
+        ax.set_xlabel('Timestep', fontsize=LABEL_SIZE)
+        ax.set_ylabel('Count', fontsize=LABEL_SIZE)
+
+        # 调整刻度字体大小
+        ax.tick_params(axis='both', which='major', labelsize=TICK_SIZE)
+        # ------------------
+        ax.set_xlim(global_xmin, global_xmax)
+
+        # 如果需要限制 y 轴刻度数量，防止太拥挤
+        ax.yaxis.get_major_locator().set_params(integer=True)
+
+    # 隐藏多余的子图
+    for idx in range(n_models, n_rows * n_cols):
+        r, c = divmod(idx, n_cols)
+        axes[r][c].set_visible(False)
+
+    # 调整布局，rect 参数给总标题或边缘留出空间
+    plt.tight_layout(pad=3.0)
+
+    if save_path:
+        fig.savefig(save_path, dpi=300, bbox_inches='tight')
+        print(f"Figure saved to {save_path}")
+    plt.show()
+# %%
 if __name__ == "__main__":
     import warnings
     warnings.filterwarnings("ignore")
     models_to_test = [
-        "Topk-DDM", # "Topk-DDM",
-        "BDDM", # "BDDM",
-        "MWDDM-H", "MWDDM-M", # "MWDDM-H", "MWDDM-M",
-        "VFDDM-H", "VFDDM-M", "VFDDM-K", # "VFDDM-H", "VFDDM-M", "VFDDM-K",
-        "DDM", "EDDM", # "DDM", "EDDM",
-        "HDDM_A", "HDDM_W" # "HDDM_A", "HDDM_W"
+        "Topk-DDM",
+        "BDDM",
+        "MWDDM-H", "MWDDM-M",
+        "VFDDM-H", "VFDDM-M", "VFDDM-K",
+        "DDM", "EDDM",
+        "HDDM-A", "HDDM-W",
+        "FHDDM"
     ]
     default_params = get_all_default_params(models_to_test)
     drift_type = 'gradual'
@@ -442,11 +501,11 @@ if __name__ == "__main__":
         n_items=n_items,
         n_features=n_features,
         temperature=temperature,
-        n_trials=10,
+        n_trials=5,
         n_val_runs=10
     )
     print("\n>>> 使用调优后参数运行实验:")
-    results = run_experiments(
+    results, alarm_dict, true_drift = run_experiments(
         n_runs=n_runs,
         drift_type=drift_type,
         model_names=models_to_test,
@@ -463,3 +522,9 @@ if __name__ == "__main__":
         temperature=temperature
     )
     save_to_excel(results, 'results.xlsx', 'synthetic')
+    plot_alarm_histogram(
+        alarm_dict=alarm_dict,
+        true_drift=true_drift,
+        tolerance=tolerance,
+        save_path='alarm_positions_histogram.pdf'
+    )
