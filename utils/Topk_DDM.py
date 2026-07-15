@@ -69,11 +69,26 @@ class Classifier_Test:
         self.P_value = None
         self.statistic = None
         self.detected = False
-        
+
+    def _balance(self, ref_features, new_features):
+        n_ref = ref_features.shape[0]
+        n_new = new_features.shape[0]
+        if n_ref == n_new:
+            return ref_features, new_features
+        rng = np.random.default_rng(self.seed)
+        if n_ref > n_new:
+            idx = rng.choice(n_ref, size=n_new, replace=False)
+            ref_features = ref_features[idx]
+        else:
+            idx = rng.choice(n_new, size=n_ref, replace=False)
+            new_features = new_features[idx]
+        return ref_features, new_features
+
     def test_AUC(self, ref_data: dict, new_data: dict):
         """Use classification AUC as test statistic (C2ST-style)"""
         ref_features = np.hstack([ref_data['x'], ref_data['y'], ref_data['rank']])
         new_features = np.hstack([new_data['x'], new_data['y'], new_data['rank']])
+        ref_features, new_features = self._balance(ref_features, new_features)
         all_features = np.vstack([ref_features, new_features])
         all_labels = np.hstack([np.zeros(ref_features.shape[0]), np.ones(new_features.shape[0])])
         x_train, x_test, y_train, y_test = train_test_split(
@@ -101,6 +116,7 @@ class Classifier_Test:
         """Use classification accuracy as test statistic (C2ST-style)"""
         ref_features = np.hstack([ref_data['x'], ref_data['y'], ref_data['rank']])
         new_features = np.hstack([new_data['x'], new_data['y'], new_data['rank']])
+        ref_features, new_features = self._balance(ref_features, new_features)
         all_features = np.vstack([ref_features, new_features])
         all_labels = np.hstack([np.zeros(ref_features.shape[0]), np.ones(new_features.shape[0])])
         x_train, x_test, y_train, y_test = train_test_split(
