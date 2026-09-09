@@ -88,8 +88,18 @@ class Framework:
     def drifter_fit(self, drifter):
         self.renew = False
         self.drifter_refit = True
+        self.drifter_needs_correctness = False
         if drifter == 'Topk-DDM':
             self.drifter = Topk_DDM(k=self.k, min_batch_samples=500)
+            self.renew = True
+        elif drifter == 'Topk-DDM-noverify':
+            self.drifter = Topk_DDM(k=self.k, min_batch_samples=500, verification_test='None')
+            self.renew = True
+        elif drifter == 'Topk-DDM-binary-noverify':
+            self.drifter = Topk_DDM(k=self.k, min_batch_samples=500, monitor='binary', verification_test='None')
+            self.renew = True
+        elif drifter == 'Topk-DDM-binary':
+            self.drifter = Topk_DDM(k=self.k, min_batch_samples=500, monitor='binary')
             self.renew = True
         elif drifter == 'DDM': 
             self.drifter = DDM()
@@ -105,14 +115,19 @@ class Framework:
             self.drifter = BDDM()
         elif drifter == 'MWDDM-H': 
             self.drifter = MWDDM(mode='H')
+            self.drifter_needs_correctness = True
         elif drifter == 'MWDDM-M': 
             self.drifter = MWDDM(mode='M')
+            self.drifter_needs_correctness = True
         elif drifter == 'VFDDM-H': 
             self.drifter = VFDDM(test_type='H')
+            self.drifter_needs_correctness = True
         elif drifter == 'VFDDM-M': 
             self.drifter = VFDDM(test_type='M')
+            self.drifter_needs_correctness = True
         elif drifter == 'VFDDM-K': 
             self.drifter = VFDDM(test_type='K')
+            self.drifter_needs_correctness = True
         elif drifter == 'Static Baseline': 
             self.drifter = NoDrift()
             self.drifter_refit = False
@@ -163,7 +178,8 @@ class Framework:
             if self.renew:
                 self.drifter.update(x=user, y=top_item, rank=rank)
             else:
-                self.drifter.update(error)
+                signal = hits if self.drifter_needs_correctness else error
+                self.drifter.update(signal)
             if self.drifter.drift_detected and self.drifter_refit:
                 detections.append(i)
         return detections
@@ -222,7 +238,8 @@ class Framework:
             if self.renew:
                 self.drifter.update(x=x, y=y, rank=rank)
             else:
-                self.drifter.update(error)
+                signal = hits if self.drifter_needs_correctness else error
+                self.drifter.update(signal)
             if self.drifter.drift_detected and self.drifter_refit and len(refits) <= refit_times:
                 refit_data = rows[-self.train_size:] # 新增修改 refit_data = rows[-self.train_size:], refit_data = rows
                 refit_set = Dataset.build(refit_data, global_uid_map=uid_map, global_iid_map=iid_map, seed=self.seed)
@@ -283,7 +300,8 @@ class Framework:
                 if self.renew:
                     self.drifter.update(x=x, y=y, rank=rank)
                 else:
-                    self.drifter.update(error)
+                    signal = hits if self.drifter_needs_correctness else error
+                    self.drifter.update(signal)
                 if self.drifter.drift_detected and self.drifter_refit and refit_times < refit:
                     refit_times += 1
                     refit_data = (np.array(user_ids), np.array(item_ids), np.array(rating_ids))

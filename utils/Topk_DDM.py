@@ -145,8 +145,10 @@ class Topk_DDM:
                  replace_bool: bool = True,
                  min_batch_samples: int | None = None,
                  Placeholder: int | None = None,
-                 verification_test: str = 'Classifier'):
+                 verification_test: str = 'Classifier',
+                 monitor: str = 'sigmoid'):
         self.k = k
+        self.monitor = monitor
         self.DDM = DDM(warning_threshold, drift_threshold, warm_start)
         if verification_test == 'Classifier':
             self.test = Classifier_Test(alpha, seed)
@@ -185,10 +187,19 @@ class Topk_DDM:
             error = 1
             self.DDM.update(error)
         else:
+            if self.monitor == 'binary':
+                # 二进制 hit/miss：命中 → 无错误
+                self.DDM.update(0)
+                return
             center = self.k // 2
-            correctness_probs = 1 / (1 + np.exp(1 * (rank - center)))
-            error_probs = 1 - correctness_probs
-            errors = (self.rng.random(size=len(rank)) < error_probs).astype(int)
+            if self.monitor == 'deterministic':
+                # 确定性阈值映射：rank > k/2 视为错误（消除 sigmoid 平滑与 Bernoulli 随机性）
+                errors = (np.atleast_1d(np.asarray(rank)) > center).astype(int)
+            else:
+                # sigmoid + Bernoulli 采样（原方法）
+                correctness_probs = 1 / (1 + np.exp(1 * (rank - center)))
+                error_probs = 1 - correctness_probs
+                errors = (self.rng.random(size=len(rank)) < error_probs).astype(int)
             for error in errors:
                 self.DDM.update(error)
     def update(self, x: np.ndarray, y: np.ndarray, rank: np.ndarray | None = None):
